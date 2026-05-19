@@ -1,0 +1,41 @@
+version: "3.9"
+
+services:
+  train:
+    build:
+      context: .
+      target: train
+    volumes:
+      - ./artifacts:/app/artifacts
+      - ./data:/app/data
+    environment:
+      - PYTHONUNBUFFERED=1
+
+  api:
+    build:
+      context: .
+      target: api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    environment:
+      - FRAUD_ARTIFACT_DIR=/app/artifacts/models
+      - FRAUD_MODEL_VERSION=1.0.0
+    depends_on:
+      train:
+        condition: service_completed_successfully
+
+  dashboard:
+    build:
+      context: .
+      target: dashboard
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./artifacts:/app/artifacts:ro
+    environment:
+      - FRAUD_ARTIFACT_DIR=/app/artifacts/models
+    depends_on:
+      train:
+        condition: service_completed_successfully

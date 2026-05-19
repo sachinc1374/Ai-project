@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual envs
+venv/
+env/
+.venv/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Notebooks
+.ipynb_checkpoints/
+*-checkpoint.ipynb
+
+# Generated artifacts (model + reports)
+artifacts/models/*.pkl
+artifacts/models/*.parquet
+artifacts/plots/*.png
+artifacts/reports/*.json
+data/processed/*.parquet
+data/raw/*.csv
+data/raw/*.parquet
+
+# But keep the directories
+!artifacts/models/.gitkeep
+!artifacts/plots/.gitkeep
+!artifacts/reports/.gitkeep
+!data/processed/.gitkeep
+!data/raw/.gitkeep
+
+# Tests
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
